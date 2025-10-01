@@ -1,0 +1,496 @@
+/*
+ * --- SOREL AESTHETIC STYLES ---
+ * (Retaining all previous Sorel-style variables and base CSS)
+ */
+
+/* (All previous base CSS, typography, and sticky-header styles remain here) */
+
+
+/* --- NEW: PANCAKE MENU STYLES --- */
+
+.pancake-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--color-background-dark); /* Dark, immersive background */
+    color: var(--color-light);
+    z-index: 1500; /* Higher than the sticky header */
+    
+    /* Initially hidden off-screen */
+    transform: translateX(100%); 
+    transition: transform 0.4s ease-in-out;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.pancake-menu.is-open {
+    transform: translateX(0); /* Slides into view */
+}
+
+.pancake-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.pancake-menu a {
+    color: var(--color-light);
+    font-family: var(--font-heading);
+    font-size: 2.5rem; /* Large, bold links */
+    letter-spacing: 5px;
+    font-weight: 500;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
+
+.pancake-menu a:hover {
+    color: var(--color-accent);
+}
+
+.pancake-menu .btn-connect {
+    border: 2px solid var(--color-light);
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+.close-menu-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: var(--color-light);
+    font-size: 3rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.menu-footer {
+    position: absolute;
+    bottom: 30px;
+    opacity: 0.5;
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+}
+
+/* --- RESPONSIVENESS (Updates) --- */
+
+@media (min-width: 769px) {
+    .pancake-menu {
+        display: none; /* Hide the pancake menu completely on large screens */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Existing mobile styles */
+    .sticky-header {
+        height: 60px;
+        padding: 0 20px;
+    }
+    
+    .desktop-nav { 
+        display: none; /* Hide desktop nav on mobile, use the pancake menu */
+    } 
+    
+    .mobile-menu-toggle { 
+        display: block; /* Show mobile menu button */
+        background: none;
+        border: 2px solid var(--color-light); /* Should use var(--color-light) because header is dark */
+        color: var(--color-light);
+        padding: 5px 10px;
+        font-family: var(--font-heading);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+    
+    /* (All other existing mobile styles remain here) */
+}
+
+/*
+ * --- SOREL AESTHETIC STYLES ---
+ */
+
+/* --- Global Styles & Reset --- */
+:root {
+    /* High Contrast Color Palette */
+    --color-light: #ffffff;
+    --color-dark: #000000;
+    --color-accent: #ff0000; /* we'll use a strong red */
+    --color-background-dark: #111111;
+    --color-background-dark-alt: #222222;
+
+    /* Bold, Condensed Typography */
+    --font-heading: 'Oswald', 'Arial Black', sans-serif;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    
+    --spacing-xl: 120px;
+    --spacing-lg: 80px;
+    --spacing-md: 40px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.5;
+    color: var(--color-dark);
+    background: var(--color-light);
+    overflow-x: hidden; /* Prevent horizontal scroll from full-width elements */
+    scroll-behavior: smooth;
+}
+
+/* Base Typography */
+h1, h2, .logo, .eyebrow, .subtitle, .list-title, .contact-label {
+    font-family: var(--font-heading);
+    color: var white;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    
+}
+
+/* Links and Transitions */
+a {
+    text-decoration: none;
+    color: var(--color-dark);
+    transition: color 0.3s, border-color 0.3s;
+}
+.text-link {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    color: var(--color-dark);
+}
+.text-link:hover {
+    color: var(--color-accent);
+}
+
+/* --- STICKY HEADER --- */
+.sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--spacing-md);
+    z-index: 1000;
+    background: var(--color-dark); /* Black background */
+    color: var(--color-light); /* White text */
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.desktop-nav a {
+    margin-left: var(--spacing-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.btn-connect {
+    border: 2px solid var(--color-light);
+    padding: 10px 15px;
+}
+.btn-connect:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.mobile-menu-toggle { display: none; } /* Hide on desktop */
+
+
+/* --- SECTION BASE STYLES (FULL-BLEED) --- */
+.section {
+    width: 100%;
+    max-width: none; /* Crucial for full-bleed Sorel look */
+    padding: 0; /* Handled by internal containers/paddings */
+    margin-bottom: 0; /* Remove space between full-bleed sections */
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* --- HERO SECTION --- */
+.hero-video-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--color-light);
+    margin-top: -80px; /* Pull it up under the header */
+}
+
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-dark); /* Fallback */
+    z-index: 1;
+}
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6; /* Darken the image for contrast */
+}
+
+.hero-overlay-content {
+    position: relative;
+    z-index: 2;
+    padding: var(--spacing-lg);
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); 
+}
+
+.eyebrow {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 5px;
+    margin-bottom: var(--spacing-md);
+}
+
+h1 { font-size: 8vw; }
+.subtitle {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-top: var(--spacing-md);
+}
+
+/* --- CONTENT BLOCKS --- */
+.content-block {
+    min-height: 80vh;
+    display: flex;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    max-width: 1600px; /* Wide content area */
+    margin: 0 auto; /* Center wide content */
+    gap: var(--spacing-lg);
+}
+
+.background-dark {
+    background-color: var(--color-background-dark);
+    color: var(--color-light);
+}
+.background-dark-alt {
+    background-color: var(--color-background-dark-alt);
+    color: var(--color-light);
+}
+.background-light {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+}
+
+/* Layout Columns */
+.text-column, .image-column, .heading-column, .list-column {
+    flex: 1; /* Equal flexible sizing */
+    min-width: 300px;
+}
+
+.large-heading { font-size: 4vw; margin-bottom: var(--spacing-md); }
+.large-text { font-size: 1.5rem; line-height: 1.6; font-weight: 300; }
+
+.content-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* About Section Specifics */
+.about-section {
+    align-items: flex-start;
+}
+.about-section .image-column {
+    flex: 0 0 45%; /* Image takes up a bit less room */
+    overflow: hidden;
+}
+
+/* Expertise Section Specifics (Dark background) */
+.expertise-section {
+    align-items: center;
+}
+.expertise-section .heading-column {
+    flex: 0 0 40%;
+}
+.expertise-section .list-column {
+    flex: 1;
+}
+
+.expertise ul {
+    list-style: none;
+}
+
+.expertise li {
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle divider */
+}
+
+.list-title {
+    font-weight: 700;
+    display: block;
+    color: var(--color-accent); /* Color accent on the title/number */
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+/* Services CTA Section */
+.services-section {
+    min-height: 40vh;
+    justify-content: center;
+    text-align: center;
+}
+.services-section .cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.services-section .large-heading {
+    font-size: 5vw;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: var(--spacing-lg);
+    padding: 15px 40px;
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: opacity 0.3s;
+}
+.cta-button:hover {
+    opacity: 0.8;
+}
+
+/* --- CONTACT FOOTER --- */
+.contact-footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    min-height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+}
+
+.contact-info {
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+}
+
+.contact-info a {
+    color: var(--color-light);
+    font-size: 1.3rem;
+    font-weight: 300;
+    border-bottom: 1px solid transparent;
+}
+.contact-info a:hover {
+    border-bottom-color: var(--color-accent);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    font-weight: 300;
+    opacity: 0.5;
+    flex-basis: 100%;
+    padding-top: var(--spacing-md);
+    text-align: center;
+}
+
+
+/* --- RESPONSIVENESS (Crucial for the Sorel look) --- */
+
+@media (max-width: 1100px) {
+    .content-block {
+        flex-direction: column; /* Stack columns vertically on smaller screens */
+        padding: var(--spacing-lg) var(--spacing-md);
+        min-height: auto;
+    }
+    
+    .text-column, .image-column, .heading-column, .list-column {
+        flex: 1 1 100%; /* Full width for stacked content */
+        max-width: 100%;
+        min-width: auto;
+        padding-top: var(--spacing-md);
+    }
+    
+    /* Center text when columns are stacked */
+    .about-section .text-column {
+        text-align: center;
+    }
+    .about-section .large-text {
+        text-align: left; /* Keep the paragraph text readable */
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .large-heading { font-size: 8vw; } /* Bigger headings on mobile */
+    .hero-video-section { height: 60vh; }
+    h1 { font-size: 15vw; }
+    .subtitle { font-size: 1.2rem; }
+}
+
+@media (max-width: 768px) {
+    .sticky-header {
+        height: 60px;
+        padding: 0 20px;
+    }
+    .desktop-nav { display: none; } /* Hide desktop nav on mobile */
+    .mobile-menu-toggle { display: block; } /* Show mobile menu button */
+    
+    .contact-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    .copyright {
+        text-align: left;
+        padding-top: 15px;
+    }
+}

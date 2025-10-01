@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Submit Request</title>
+    
+    <style>
+        /* CSS Variables for Color Palette */
+        :root {
+            --dark-background: #1a1a1a;
+            --light-text: #ffffff;
+            --primary-accent: #ffffff; /* Muted gold/orange */
+            --input-border: #444444;
+            --font-stack: 'Arial', sans-serif;
+            --header-height: 80px; /* Define header height */
+        }
+
+        /* --- Header/Banner Styles (Copied from Index for Consistency) --- */
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: var(--dark-background);
+            border-bottom: 1px solid var(--input-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-sizing: border-box;
+        }
+
+       	.logo, .eyebrow, .subtitle, .list-title, .contact-label {
+    	    
+            var(--#ffffff);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+
+        }
+
+        /* Hide navigational elements not needed on a standalone contact page */
+        .desktop-nav, 
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        /* --- Base Body and Layout --- */
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--dark-background);
+            color: var(--light-text);
+            margin: 0;
+            padding-top: var(--header-height); /* Add padding to prevent content from hiding behind the fixed header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Main Content Wrapper */
+        .main-content {
+            flex-grow: 1; 
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0;
+        }
+
+        /* Contact Form Section Styling */
+        .contact-form-section {
+            padding: 40px 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .contact-form-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+        }
+
+        /* Form Group (Label/Input pairs) Styling */
+        .form-group {
+            margin-bottom: 25px;
+            text-align: center; 
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: var(--primary-accent);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--input-border);
+            background-color: transparent;
+            color: var(--light-text);
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-accent);
+            outline: none;
+        }
+        
+        /* Button Styling */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin-top: 20px;
+            background-color: var(--primary-accent);
+            color: var(--dark-background);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #e0a325;
+        }
+        
+        /* Footer Styles and Centering */
+        .contact-footer {
+            padding: 20px 0;
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid var(--input-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Email Icon Centering & Styling */
+        .contact-info {
+            margin-bottom: 15px;
+        }
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            filter: invert(100%); 
+            vertical-align: middle;
+        }
+
+        .copyright p {
+            font-size: 0.8em;
+            color: #888888;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sticky-header">
+        <a href="index.html" class="logo">EZ</a> 
+        <nav class="desktop-nav"></nav>
+        <button class="mobile-menu-toggle"></button>
+    </header>
+    <main class="main-content">
+        <section class="contact-form-section">
+            <h2>Submit Request Information</h2>
+            
+            <form action="mailto:efzam@gmx.com" method="POST" enctype="text/plain">
+                
+                <div class="form-group">
+                    <label for="full_name">Full Name*</label>
+                    <input type="text" id="full_name" name="Full_Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email_address">Email Address*</label>
+                    <input type="email" id="email_address" name="Email_Address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="Message" rows="5"></textarea>
+                </div>
+
+                <button type="submit" class="cta-button">START A CONVERSATION</button>
+
+            </form>
+        </section>
+    </main>
+
+    <footer id="connect" class="contact-footer">
+        <div class="contact-info">
+            <a href="mailto:efzam@gmx.com" title="EMAIL" class="contact-icon-link">
+                <img src="Image/email-icon.png" alt="Email Icon" class="icon">
+            </a>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 EFREN ZAMORA-CAMACHO</p>
+        </div>
+    </footer>
+
+</body>
+</html>
